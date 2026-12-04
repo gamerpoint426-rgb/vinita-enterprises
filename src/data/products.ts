@@ -7,9 +7,29 @@ export type WholesaleProduct = {
   size: string;
   description: string;
   alt: string;
-  // Internal file names stay in code/admin documentation; they are never shown to customers.
+  // Add more photo paths to this list for a multi-photo product gallery.
   images: string[];
 };
+
+/*
+  ADDING A PRODUCT:
+  1. Put the original photo in public/images/products/.
+  2. Copy one product object below and change id, category, name, size,
+     description, alt and images.
+  3. Keep ids unique. Product codes/file names are internal only and are
+     never displayed to customers.
+
+  Example to copy:
+  {
+    id: "toran-12-feet-design-2",
+    category: "toran",
+    name: "Artificial Flower Toran",
+    size: "12 Feet",
+    description: "Traditional artificial flower toran for wholesale supply.",
+    alt: "Traditional artificial flower toran, 12 feet, by Vinita Enterprises",
+    images: ["/images/products/T12F-design-2.jpg", "/images/products/T12F-design-2-detail.jpg"],
+  },
+*/
 
 export const toranProducts: WholesaleProduct[] = [
   {
