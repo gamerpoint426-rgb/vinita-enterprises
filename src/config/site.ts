@@ -3,9 +3,9 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com
 export const SITE_DESCRIPTION =
   "Vinita Enterprises is a Nagpur, Maharashtra-based manufacturer and wholesale supplier of traditional artificial flower torans and decorative latkans, with 16 years of manufacturing experience.";
 
-// Keep calling and WhatsApp details separate. Replace these values before launch.
-export const CALL_PHONE = "918010697151";
-export const WHATSAPP_PHONE = "918010697151";
+// Replace these two values before publishing. Calling and WhatsApp numbers are separate.
+export const CALL_PHONE = "REPLACE_WITH_CALLING_NUMBER";
+export const WHATSAPP_PHONE = "REPLACE_WITH_WHATSAPP_NUMBER";
 
 export const BUSINESS_LOCATION = "Nagpur, Maharashtra, India";
 export const EXPERIENCE_YEARS = 16;
@@ -24,15 +24,9 @@ export function getCallHref(): string | null {
   return isConfigured(CALL_PHONE) && digits.length >= 8 ? `tel:${digits}` : null;
 }
 
-export function getWhatsAppHref(message: string): string | null {
+// Opens a normal WhatsApp chat with no pre-filled message.
+export function getWhatsAppHref(): string | null {
   const digits = phoneDigits(WHATSAPP_PHONE);
   if (!isConfigured(WHATSAPP_PHONE) || digits.length < 10 || digits.length > 15) return null;
-  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
-}
-
-export const GENERAL_WHATSAPP_MESSAGE =
-  "Hello Vinita Enterprises, I am interested in wholesale artificial flower torans and latkans. Please share your wholesale catalogue and details. My expected order quantity is 400–500+ pieces.";
-
-export function productWhatsAppMessage(productName: string): string {
-  return `Hello Vinita Enterprises, I am interested in ${productName}. Please share wholesale details for a bulk order.`;
+  return `https://wa.me/${digits}`;
 }
