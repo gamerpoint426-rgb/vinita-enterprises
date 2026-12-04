@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BUSINESS_LOCATION, SITE_NAME } from "@/config/site";
-import { CallLink, EmailLink, WhatsAppLink } from "@/components/contact-links";
+import { CallLink, WhatsAppLink } from "@/components/contact-links";
 
 export function SiteFooter() {
   return (
@@ -27,7 +27,7 @@ export function SiteFooter() {
 
         <div className="footer-column">
           <h2>Wholesale Buyers</h2>
-          <Link href="/wholesale-enquiry">Send Wholesale Enquiry</Link>
+          <Link href="/contact-us">Bulk Order Enquiry</Link>
           <Link href="/contact-us">Contact Details</Link>
           <span className="footer-wholesale-note">WHOLESALE ONLY<br />Target orders: 400–500+ pieces</span>
         </div>
@@ -36,7 +36,6 @@ export function SiteFooter() {
           <h2>Connect With Us</h2>
           <CallLink compact />
           <WhatsAppLink compact />
-          <EmailLink />
         </div>
       </div>
       <div className="footer-bottom">

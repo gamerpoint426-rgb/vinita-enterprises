@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { WhatsAppLink } from "@/components/contact-links";
 
 export function WholesaleBanner({ compact = false }: { compact?: boolean }) {
   return (
@@ -8,7 +8,7 @@ export function WholesaleBanner({ compact = false }: { compact?: boolean }) {
         <strong>WHOLESALE ONLY</strong>
         <span>Bulk orders · Target quantity 400–500+ pieces · No retail sales</span>
       </div>
-      {!compact && <Link href="/wholesale-enquiry">Enquire for wholesale <span aria-hidden="true">↗</span></Link>}
+      {!compact && <WhatsAppLink label="Enquire for wholesale" compact />}
     </div>
   );
 }

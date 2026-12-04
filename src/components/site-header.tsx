@@ -9,7 +9,6 @@ const navItems = [
   ["Toran Collection", "/toran-collection"],
   ["Latkan Collection", "/latkan-collection"],
   ["About Us", "/about-us"],
-  ["Wholesale Enquiry", "/wholesale-enquiry"],
   ["Contact Us", "/contact-us"],
 ] as const;
 
@@ -46,7 +45,7 @@ export function SiteHeader() {
               <Link
                 key={href}
                 href={href}
-                className={`nav-link ${active ? "is-active" : ""} ${href === "/wholesale-enquiry" ? "nav-enquiry" : ""}`}
+                className={`nav-link ${active ? "is-active" : ""}`}
                 aria-current={active ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
               >

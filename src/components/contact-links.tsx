@@ -1,8 +1,6 @@
-import Link from "next/link";
 import {
   GENERAL_WHATSAPP_MESSAGE,
   getCallHref,
-  getEmailHref,
   getWhatsAppHref,
 } from "@/config/site";
 
@@ -34,7 +32,3 @@ export function WhatsAppLink({ compact = false, message = GENERAL_WHATSAPP_MESSA
   );
 }
 
-export function EmailLink() {
-  const href = getEmailHref();
-  return href ? <a className="text-link" href={href}>Email Our Business <span aria-hidden="true">↗</span></a> : <Link className="text-link" href="/wholesale-enquiry">Use the enquiry form <span aria-hidden="true">↗</span></Link>;
-}
