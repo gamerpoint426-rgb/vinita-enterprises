@@ -1,37 +1,49 @@
-# Vinita Enterprises — Traditional Wholesale Manufacturer Website
+# Vinita Enterprises — Rajasthani Heritage Edition
 
-A premium, mobile-first, multi-page Next.js + TypeScript website for Vinita Enterprises. The visual direction balances a professional manufacturing-business layout with Indian traditional decoration: warm ivory paper tones, deep maroon, antique gold, toran-inspired ornamental details and a custom decorative background.
+A responsive, multi-page Next.js website for Vinita Enterprises, a Nagpur, Maharashtra-based manufacturer and wholesale supplier of traditional artificial flower torans and decorative latkans.
 
-## Pages
+## Design direction
 
-- `/` — Home and business overview
-- `/toran-collection` — Artificial flower torans in 3, 4, 6, 8 and 10 feet sizes
-- `/latkan-collection` — Artificial flower latkans in 3 and 5 feet sizes
+The visual system combines a structured manufacturing-business website with a traditional Indian decorative identity. It uses an ivory and sandstone foundation, teal/peacock accents, muted saffron and antique-gold details, plus Rajasthani-inspired toran swags, haveli/jharokha arches, paisley, floral and jaali-style motifs. The decorative background is part of the site-wide visual design rather than being limited to the homepage.
+
+The Marwari/Rajasthani influence is a design treatment only; the stated business manufacturing location remains Nagpur, Maharashtra, India.
+
+## Included pages
+
+- `/` — Home
+- `/toran-collection` — Toran sizes and product detail pop-ups
+- `/latkan-collection` — Latkan sizes and product detail pop-ups
 - `/about-us` — Manufacturing experience and business information
-- `/contact-us` — Business contact details
+- `/contact-us` — Calling and normal WhatsApp contact options
 
-There is **no wholesale enquiry form, email contact, online store, cart, checkout, payment, retail pricing or Buy Now functionality**. The site is for wholesale business buyers only. Phone links use the separate calling number. WhatsApp links open a normal WhatsApp chat with **no pre-filled message**. Product cards only open a product-details pop-up; they do not launch WhatsApp.
+There is **no wholesale enquiry form, email contact, online store, cart, checkout, payment, retail pricing or Buy Now functionality**. WhatsApp buttons open a blank WhatsApp chat without a pre-written message. Product cards open an on-page product-detail pop-up; they do not open WhatsApp.
 
-## 1. Run locally
+## Technology
 
-Install Node.js 20.9+ (Node.js 22 LTS recommended), then:
+- Next.js App Router
+- TypeScript
+- React
+- Tailwind CSS is available in the project; the main visual system is maintained in `src/app/globals.css`
+- Page metadata, canonical URLs, Open Graph, Organization/LocalBusiness structured data, `sitemap.xml` and `robots.txt`
+
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open `http://localhost:3000` in a browser.
 
-For validation and production:
+For a production build:
 
 ```bash
 npm run typecheck
 npm run build
-npm start
+npm run start
 ```
 
-## 2. Configure contact details
+## Configure contact and domain
 
 Edit `src/config/site.ts`:
 
@@ -40,15 +52,25 @@ export const CALL_PHONE = "REPLACE_WITH_CALLING_NUMBER";
 export const WHATSAPP_PHONE = "REPLACE_WITH_WHATSAPP_NUMBER";
 ```
 
-These are separate settings. Use an international number for WhatsApp, including country code, without `+`, spaces or punctuation (example format only: `91XXXXXXXXXX`). Call buttons use a `tel:` link. WhatsApp buttons use `https://wa.me/NUMBER` with no `?text=` parameter, so WhatsApp opens without a typed message draft. Unconfigured numbers display disabled contact controls rather than broken links.
+Use the complete country code on WhatsApp (digits only, no `+` sign or spaces). The calling number and WhatsApp number are separate settings. WhatsApp links use `https://wa.me/NUMBER` with no `?text=` parameter.
 
-There is no business email setting or email button.
+Set the final domain in `.env.local`:
 
-## 3. Add the real product photographs
+```env
+NEXT_PUBLIC_SITE_URL=https://your-final-domain.example
+```
 
-Copy the original Vinita Enterprises product photos into `public/images/products/`:
+The current URL is a placeholder until the domain is provided.
 
-| Internal file name | Customer-facing product |
+## Add or replace product photographs
+
+Put your original product photos in:
+
+`public/images/products/`
+
+Current internal image filename mapping:
+
+| Internal filename | Customer-facing product |
 |---|---|
 | `T3F.jpg` | Artificial Flower Toran — 3 Feet |
 | `T4F.jpg` | Artificial Flower Toran — 4 Feet |
@@ -58,33 +80,41 @@ Copy the original Vinita Enterprises product photos into `public/images/products
 | `L3F.jpg` | Artificial Flower Latkan — 3 Feet |
 | `L5F.jpg` | Artificial Flower Latkan — 5 Feet |
 
-The filenames are internal only and are never displayed to customers. Additional views can be placed in the same folder (for example `T3F-2.jpg`) and added to the appropriate `images` array in `src/data/products.ts`.
+These filenames are internal image references only. Customers see product names and sizes, not the filenames.
 
-**Photo display behaviour:** photos are displayed with their original aspect ratio. They are not cropped, stretched, or forced into a fixed-height product frame. A photo remains at its natural displayed size when it fits the available space; it only scales down proportionally when the screen or card is narrower than the original file. Add the actual product photos before publishing. Missing photos show a neutral placeholder; no stock or AI-generated product photos are substituted.
+Product photos are displayed without cropping or stretching. The browser preserves each image's native aspect ratio and only scales it down proportionally when the available screen width requires it. Multiple photos per product are supported.
 
-## 4. Decorative background
+## Add more product sizes/designs by copy-paste
 
-`public/images/decorative/heritage-toran-background.webp` is a custom Indian ornamental website background containing toran-inspired floral borders, hanging bells, paisley and traditional decorative motifs. It is used as a low-opacity background layer and in selected section surfaces. It is **not** presented as a photo of Vinita Enterprises products. The actual product catalogue continues to use only the photos uploaded by the business.
+Open `src/data/products.ts`. Copy one object inside the correct array (`toranProducts` or `latkanProducts`), change the unique `id`, `size`, description, alt text and image paths. The collection grids, home preview and product pop-ups are populated from these arrays, so no separate card markup needs to be written.
 
-## 5. Design, navigation and accessibility
+Example:
 
-- Shared visual system across Home, both collection pages, About and Contact.
-- Indian traditional motifs combined with structured manufacturer-style layouts and clear business information.
-- Responsive desktop navigation and mobile menu.
-- Mobile quick bar for Call, WhatsApp and Products.
-- Product quick-view pop-up with Escape-key close and background scroll lock.
-- Lightweight scroll reveals and page-entry transitions.
-- Reduced-motion preference support and visible keyboard focus styles.
-- No fake reviews, customer statistics, awards, certifications, factory-size claims or invented address.
+```ts
+{
+  id: "toran-12-feet-design-2",
+  category: "toran",
+  name: "Artificial Flower Toran",
+  size: "12 Feet",
+  description: "Traditional artificial flower toran for wholesale supply.",
+  alt: "Traditional artificial flower toran, 12 feet, by Vinita Enterprises",
+  images: [
+    "/images/products/T12F-design-2.jpg",
+    "/images/products/T12F-design-2-detail.jpg",
+  ],
+},
+```
 
-## 6. Domain and SEO
+Add the referenced image files in `public/images/products/`. If you add a new category, update the type and collection page as well.
 
-Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS domain in `.env.local`. Page-specific titles, descriptions, canonical URLs, Open Graph metadata, Organization/LocalBusiness structured data, `sitemap.xml` and `robots.txt` are included. Structured business details use only the information supplied by Vinita Enterprises.
+## Trust and business information
 
-## 7. Publish checklist
+The website uses only supplied business facts: 16 years of manufacturing experience, Nagpur, Maharashtra location, artificial flower torans and decorative latkans, wholesale/bulk focus, target order quantity 400–500+ pieces, and wholesale supply across India. It does not invent factory statistics, certifications, awards, testimonials, customer counts or prices.
 
-1. Replace the calling and WhatsApp placeholders in `src/config/site.ts`.
-2. Add the seven real product photos in `public/images/products/`.
-3. Set `NEXT_PUBLIC_SITE_URL` to the final domain.
-4. Run `npm run typecheck` and `npm run build`.
-5. Test navigation, product pop-ups and contact links on an Android phone, iPhone, tablet and desktop before publishing.
+## Before publishing
+
+1. Add the real seven product photos (or more, as required).
+2. Replace both contact number placeholders.
+3. Add the final domain in `.env.local` and update hosting settings.
+4. Run `npm install`, `npm run typecheck` and `npm run build` in the deployment environment.
+5. Test every page and both contact links on Android, iPhone, tablet and desktop.
