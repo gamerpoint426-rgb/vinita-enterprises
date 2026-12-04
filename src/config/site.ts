@@ -4,13 +4,12 @@ export const SITE_DESCRIPTION =
   "Vinita Enterprises is a Nagpur, Maharashtra-based manufacturer and wholesale supplier of traditional artificial flower torans and decorative latkans, with 16 years of manufacturing experience.";
 
 // Keep calling and WhatsApp details separate. Replace these values before launch.
-export const CALL_PHONE = "918010697151";
-export const WHATSAPP_PHONE = "918010697151";
-export const BUSINESS_EMAIL = "REPLACE_WITH_BUSINESS_EMAIL";
+export const CALL_PHONE = "REPLACE_WITH_CALLING_NUMBER";
+export const WHATSAPP_PHONE = "REPLACE_WITH_WHATSAPP_NUMBER";
 
 export const BUSINESS_LOCATION = "Nagpur, Maharashtra, India";
 export const EXPERIENCE_YEARS = 16;
-export const WHOLESALE_MINIMUM = "400+ pieces";
+export const WHOLESALE_MINIMUM = "400–500+ pieces";
 
 export function isConfigured(value: string): boolean {
   return Boolean(value && !value.startsWith("REPLACE_WITH_") && value.trim().length > 0);
@@ -23,12 +22,6 @@ export function phoneDigits(value: string): string {
 export function getCallHref(): string | null {
   const digits = phoneDigits(CALL_PHONE);
   return isConfigured(CALL_PHONE) && digits.length >= 8 ? `tel:${digits}` : null;
-}
-
-export function getEmailHref(): string | null {
-  return isConfigured(BUSINESS_EMAIL) && BUSINESS_EMAIL.includes("@")
-    ? `mailto:${BUSINESS_EMAIL}`
-    : null;
 }
 
 export function getWhatsAppHref(message: string): string | null {
