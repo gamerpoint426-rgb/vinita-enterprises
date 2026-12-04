@@ -1,18 +1,20 @@
-# Vinita Enterprises — B2B Wholesale Website
+# Vinita Enterprises — Traditional Wholesale Manufacturer Website
 
-A premium, responsive, multi-page Next.js + TypeScript website for Vinita Enterprises. It is designed for wholesale buyers and bulk enquiries only. There is no cart, checkout, payment flow, retail pricing, or Buy Now functionality.
+A premium, mobile-first, multi-page Next.js + TypeScript website for Vinita Enterprises. The visual direction balances a professional manufacturing-business layout with Indian traditional decoration: warm ivory paper tones, deep maroon, antique gold, toran-inspired ornamental details and a custom decorative background.
 
-## Pages included
+## Pages
 
-- `/` — Home
-- `/toran-collection` — Artificial flower toran sizes: 3, 4, 6, 8 and 10 feet
-- `/latkan-collection` — Artificial flower latkan sizes: 3 and 5 feet
-- `/about-us` — About the manufacturer
-- `/contact-us` — Contact information
+- `/` — Home and business overview
+- `/toran-collection` — Artificial flower torans in 3, 4, 6, 8 and 10 feet sizes
+- `/latkan-collection` — Artificial flower latkans in 3 and 5 feet sizes
+- `/about-us` — Manufacturing experience and business information
+- `/contact-us` — Business contact details
+
+There is **no wholesale enquiry form, email contact, online store, cart, checkout, payment, retail pricing or Buy Now functionality**. The site is for wholesale business buyers only. Phone links use the separate calling number. WhatsApp links open a normal WhatsApp chat with **no pre-filled message**. Product cards only open a product-details pop-up; they do not launch WhatsApp.
 
 ## 1. Run locally
 
-Install Node.js 20.9+ (Node.js 22 LTS is recommended), then:
+Install Node.js 20.9+ (Node.js 22 LTS recommended), then:
 
 ```bash
 npm install
@@ -21,7 +23,7 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-Create a production build with:
+For validation and production:
 
 ```bash
 npm run typecheck
@@ -29,22 +31,24 @@ npm run build
 npm start
 ```
 
-## 2. Replace business contact details
+## 2. Configure contact details
 
-Edit **`src/config/site.ts`**. The calling number and WhatsApp number are separate settings:
+Edit `src/config/site.ts`:
 
 ```ts
 export const CALL_PHONE = "REPLACE_WITH_CALLING_NUMBER";
 export const WHATSAPP_PHONE = "REPLACE_WITH_WHATSAPP_NUMBER";
 ```
 
-Use international digits for WhatsApp, including country code, with no `+`, spaces, or punctuation (example format only: `91XXXXXXXXXX`). Calling numbers may contain a country code and will be converted to a `tel:` link automatically. The website intentionally disables unconfigured contact links rather than sending visitors to invalid numbers.
+These are separate settings. Use an international number for WhatsApp, including country code, without `+`, spaces or punctuation (example format only: `91XXXXXXXXXX`). Call buttons use a `tel:` link. WhatsApp buttons use `https://wa.me/NUMBER` with no `?text=` parameter, so WhatsApp opens without a typed message draft. Unconfigured numbers display disabled contact controls rather than broken links.
 
-## 3. Add actual product photographs
+There is no business email setting or email button.
 
-Copy your real product photos into **`public/images/products/`**. The first image path for every product is already configured using your internal filenames:
+## 3. Add the real product photographs
 
-| Internal file | Customer-facing product shown |
+Copy the original Vinita Enterprises product photos into `public/images/products/`:
+
+| Internal file name | Customer-facing product |
 |---|---|
 | `T3F.jpg` | Artificial Flower Toran — 3 Feet |
 | `T4F.jpg` | Artificial Flower Toran — 4 Feet |
@@ -54,42 +58,33 @@ Copy your real product photos into **`public/images/products/`**. The first imag
 | `L3F.jpg` | Artificial Flower Latkan — 3 Feet |
 | `L5F.jpg` | Artificial Flower Latkan — 5 Feet |
 
-The filenames are used only in the website's internal image configuration. Customers see product names and sizes, never these internal names.
+The filenames are internal only and are never displayed to customers. Additional views can be placed in the same folder (for example `T3F-2.jpg`) and added to the appropriate `images` array in `src/data/products.ts`.
 
-For extra views of a product, add files such as `T3F-2.jpg` and `T3F-3.jpg`, then add those paths to that product's `images` array in **`src/data/products.ts`**. The gallery automatically provides image switching when more than one image is configured. Use clear, well-lit original product photos; landscape or square images work well. The component preserves the original photo aspect ratio and dimensions: it never crops or stretches the product image. It only scales down proportionally when the available screen width is smaller than the source image. You can also add optimized `.webp` files and update the matching paths in the product data.
+**Photo display behaviour:** photos are displayed with their original aspect ratio. They are not cropped, stretched, or forced into a fixed-height product frame. A photo remains at its natural displayed size when it fits the available space; it only scales down proportionally when the screen or card is narrower than the original file. Add the actual product photos before publishing. Missing photos show a neutral placeholder; no stock or AI-generated product photos are substituted.
 
-If a photo is missing, a neutral placeholder appears. No stock or AI-generated product imagery is substituted.
+## 4. Decorative background
 
-## 4. Bulk enquiries through WhatsApp
+`public/images/decorative/heritage-toran-background.webp` is a custom Indian ornamental website background containing toran-inspired floral borders, hanging bells, paisley and traditional decorative motifs. It is used as a low-opacity background layer and in selected section surfaces. It is **not** presented as a photo of Vinita Enterprises products. The actual product catalogue continues to use only the photos uploaded by the business.
 
-There is no email contact, email field, email delivery backend or separate enquiry form. All bulk-enquiry buttons open WhatsApp with a professional pre-filled message. Product-specific enquiries automatically include the product name and size. Add your WhatsApp number in `src/config/site.ts` and test the link on a phone before launch.
+## 5. Design, navigation and accessibility
 
-## 5. Set the domain and SEO
+- Shared visual system across Home, both collection pages, About and Contact.
+- Indian traditional motifs combined with structured manufacturer-style layouts and clear business information.
+- Responsive desktop navigation and mobile menu.
+- Mobile quick bar for Call, WhatsApp and Products.
+- Product quick-view pop-up with Escape-key close and background scroll lock.
+- Lightweight scroll reveals and page-entry transitions.
+- Reduced-motion preference support and visible keyboard focus styles.
+- No fake reviews, customer statistics, awards, certifications, factory-size claims or invented address.
 
-- Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS domain.
-- `src/config/site.ts` supplies the fallback site URL and business details.
-- Each page has its own title, description and canonical URL.
-- `app/sitemap.ts` and `app/robots.ts` generate the sitemap and robots rules.
-- Organization and LocalBusiness JSON-LD use only the supplied business facts. No street address, customer statistics, reviews, certifications, prices or stock claims are invented.
-- Submit the sitemap at `https://YOUR-DOMAIN/sitemap.xml` in Google Search Console after launch.
+## 6. Domain and SEO
 
-## 6. Publish
+Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS domain in `.env.local`. Page-specific titles, descriptions, canonical URLs, Open Graph metadata, Organization/LocalBusiness structured data, `sitemap.xml` and `robots.txt` are included. Structured business details use only the information supplied by Vinita Enterprises.
 
-Deploy to a Node-compatible host such as Vercel or another Next.js hosting provider. Set the final site URL, upload the real product photos, add the calling and WhatsApp numbers, and test the contact links on the deployed domain.
+## 7. Publish checklist
 
-## Notes
-
-- This is a B2B wholesale enquiry site only.
-- The target enquiry quantity is clearly stated as 400–500+ pieces.
-- No retail price or ecommerce functionality is present.
-- No fake testimonials, awards, certifications, factory details, or customer statistics are included.
-- Replace contact placeholders and add real photos before treating the site as publish-ready.
-
-
-## Heritage design update
-- The standalone Wholesale Enquiry page and email contact option have been removed.
-- Bulk enquiry actions use WhatsApp; product enquiries include the selected product and size.
-- Product photos render at their natural aspect ratio and are never cropped or stretched. The image can scale down to fit the available screen width.
-- Product cards open a quick-view pop-up.
-- Scroll reveals, page-entry transitions and modal animations are included, with reduced-motion support.
-- Add original photos under `public/images/products/` using the internal filenames described in that folder's README.
+1. Replace the calling and WhatsApp placeholders in `src/config/site.ts`.
+2. Add the seven real product photos in `public/images/products/`.
+3. Set `NEXT_PUBLIC_SITE_URL` to the final domain.
+4. Run `npm run typecheck` and `npm run build`.
+5. Test navigation, product pop-ups and contact links on an Android phone, iPhone, tablet and desktop before publishing.
