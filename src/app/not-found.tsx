@@ -9,7 +9,7 @@ export default function NotFound() {
         <p>The page may have moved. Explore our product collections or send a wholesale enquiry to Vinita Enterprises.</p>
         <div className="not-found-actions">
           <Link className="button button-primary" href="/">Return Home</Link>
-          <Link className="button button-outline" href="/wholesale-enquiry">Wholesale Enquiry</Link>
+          <Link className="button button-outline" href="/contact-us">Contact Us</Link>
         </div>
       </div>
     </section>

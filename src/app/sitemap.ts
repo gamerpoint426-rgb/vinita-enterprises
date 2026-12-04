@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/config/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/toran-collection", "/latkan-collection", "/about-us", "/wholesale-enquiry", "/contact-us"];
+  const routes = ["", "/toran-collection", "/latkan-collection", "/about-us", "/contact-us"];
   return routes.map((route) => ({
     url: new URL(route, SITE_URL).toString(),
     lastModified: new Date(),

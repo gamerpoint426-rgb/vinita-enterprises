@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { MobileContactBar } from "@/components/mobile-contact-bar";
 import { WhatsAppFloat } from "@/components/whatsapp-float";
+import { ScrollMotion } from "@/components/scroll-motion";
 import { BUSINESS_LOCATION, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
         <SiteHeader />
+        <ScrollMotion />
         <main>{children}</main>
         <SiteFooter />
         <WhatsAppFloat />

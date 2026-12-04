@@ -553,3 +553,57 @@ img { max-width: 100%; }
 .not-found-page h1 { max-width: 700px; margin: 0; color: var(--burgundy-dark); font-family: var(--serif); font-size: clamp(40px, 6vw, 60px); font-weight: 500; letter-spacing: -.04em; line-height: 1.1; }
 .not-found-page p:not(.eyebrow) { max-width: 620px; color: var(--muted); font-size: 13px; }
 .not-found-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+
+/* Vinita Heritage Edition — warm hand-crafted Indian decorative identity */
+:root { --paper: #fbf6ec; --ivory: #f3eadb; --burgundy: #702638; --burgundy-dark: #421925; --gold: #b28a4e; --gold-light: #e8d5ae; --ink: #33241f; --line: rgba(103,66,48,.18); }
+html { background: #f7f0e4; scroll-behavior: smooth; }
+body { background-color: #fbf6ec; background-image: radial-gradient(ellipse at 12% 8%, rgba(178,138,78,.075), transparent 28%), radial-gradient(ellipse at 90% 30%, rgba(112,38,56,.045), transparent 30%), repeating-linear-gradient(0deg, rgba(95,67,44,.018) 0, rgba(95,67,44,.018) 1px, transparent 1px, transparent 5px); color: #33241f; }
+.site-header { position: sticky; top: 0; background: rgba(251,246,236,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(178,138,78,.35); }
+.brand-mark { border-radius: 50%; background: var(--burgundy-dark); border: 1px solid var(--gold); box-shadow: inset 0 0 0 3px rgba(232,213,174,.18); }
+.nav-link { letter-spacing: .08em; text-transform: uppercase; font-size: 10px; }
+.nav-link.is-active:not(.nav-enquiry)::after { bottom: -8px; }
+.home-hero { background: radial-gradient(ellipse at 80% 35%, #794052 0, #511f2e 48%, #38151f 100%); }
+.hero-pattern { opacity: .24; background-image: radial-gradient(ellipse at center, transparent 48%, rgba(232,213,174,.32) 49%, transparent 50%), radial-gradient(circle at 1px 1px, rgba(232,213,174,.38) 1px, transparent 0); background-size: 72px 72px, 24px 24px; }
+.hero-copy h1, .page-intro h1, h2, h3 { text-wrap: pretty; }
+.section-category, .section-products, .section-about-preview, .collection-section, .about-story-section, .about-products-section, .contact-page-section { background: transparent; }
+.section-strengths, .section-latkan-preview, .collection-info-section, .about-pillars-section { background: rgba(226,211,187,.34); }
+.page-intro { background: linear-gradient(135deg, rgba(237,225,205,.92), rgba(251,246,236,.92)); border-bottom: 1px solid rgba(178,138,78,.35); }
+.page-intro::before { content: "❋"; display: block; color: var(--gold); font-size: 24px; margin-bottom: 12px; }
+.product-card { border: 1px solid rgba(147,110,68,.28); background: rgba(255,252,245,.9); box-shadow: 0 8px 24px rgba(66,25,37,.045); }
+.product-card:hover { box-shadow: 0 18px 42px rgba(66,25,37,.12); transform: translateY(-5px); }
+.product-card-image-link { display: flex; width: 100%; justify-content: center; align-items: center; border: 0; padding: 18px; background: #f1e7d6; cursor: zoom-in; }
+.product-photo { position: relative; display: flex; width: 100%; height: auto; min-height: 0; align-items: center; justify-content: center; overflow: visible; background: transparent; }
+.product-photo-image { display: block; position: static; width: auto; height: auto; max-width: 100%; max-height: none; object-fit: contain; transition: transform .55s ease; }
+.product-card-image-link .product-photo { aspect-ratio: auto; min-height: 0; }
+.product-card-image-link .product-photo-image { max-width: 100%; width: auto; height: auto; }
+.product-photo:hover .product-photo-image { transform: scale(1.025); }
+.photo-placeholder { position: relative; inset: auto; width: 100%; min-height: 230px; background: repeating-linear-gradient(45deg, rgba(178,138,78,.07), rgba(178,138,78,.07) 1px, transparent 1px, transparent 12px), #f4ead9; }
+.product-card-content { border-top: 1px solid rgba(178,138,78,.25); }
+.button { border-radius: 2px; letter-spacing: .09em; text-transform: uppercase; }
+.button-primary { background: #702638; box-shadow: 0 5px 14px rgba(66,25,37,.13); }
+.wholesale-banner { background: #efe2cc; border-color: rgba(178,138,78,.45); }
+.site-footer { background: #35151f; }
+.footer-wholesale-note { color: #e7d2aa; }
+
+/* Gentle scroll reveal and route transition */
+.scroll-reveal { opacity: 0; transform: translateY(28px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1); transition-delay: var(--reveal-delay, 0ms); }
+.scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
+.page-enter { animation: heritagePageEnter .55s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes heritagePageEnter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Product quick-view window */
+.product-modal-backdrop { position: fixed; z-index: 200; inset: 0; display: grid; place-items: center; padding: 22px; background: rgba(29,13,18,.76); backdrop-filter: blur(7px); animation: modalFade .22s ease both; }
+.product-modal { position: relative; display: grid; grid-template-columns: minmax(0,1.1fr) minmax(280px,.9fr); gap: 34px; width: min(920px, 100%); max-height: min(88vh, 850px); overflow: auto; padding: clamp(22px,4vw,46px); border: 1px solid #c6a66d; background: #fbf5e9; box-shadow: 0 30px 100px rgba(0,0,0,.35); animation: modalRise .35s cubic-bezier(.2,.7,.2,1) both; }
+.product-modal-photo { display: flex; align-items: center; justify-content: center; min-height: 220px; padding: 18px; background: #f0e5d2; }
+.product-modal-photo .product-photo-image { max-width: 100%; max-height: 65vh; width: auto; height: auto; }
+.product-modal-copy { align-self: center; }
+.product-modal-copy h2 { margin: 14px 0 6px; font-family: var(--serif); font-size: clamp(30px,4vw,44px); font-weight: 500; line-height: 1.1; }
+.modal-wholesale-note { margin: 22px 0; padding: 13px; border-left: 2px solid var(--gold); background: #f0e5d2; color: var(--burgundy-dark); font-size: 12px; }
+.modal-close { position: absolute; z-index: 2; top: 10px; right: 13px; width: 40px; height: 40px; border: 1px solid rgba(112,38,56,.25); background: #fbf5e9; color: var(--burgundy); font-size: 27px; cursor: pointer; }
+@keyframes modalFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modalRise { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 700px) { .product-modal { grid-template-columns: 1fr; gap: 20px; max-height: 90vh; padding: 22px; } .product-modal-photo .product-photo-image { max-height: 42vh; } .product-modal-backdrop { padding: 12px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } .scroll-reveal { opacity: 1; transform: none; } }
+.scroll-motion-target { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.scroll-motion-target.scroll-in-view { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .scroll-motion-target { opacity: 1; transform: none; } }

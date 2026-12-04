@@ -35,7 +35,7 @@ export default function HomePage() {
             <p className="hero-subtitle">16 Years of Manufacturing Experience <span>·</span> Wholesale & Bulk Supply <span>·</span> Nagpur, Maharashtra</p>
             <p className="hero-description">Vinita Enterprises manufactures traditional Indian artificial flower torans and decorative latkans for wholesale traders, distributors, and bulk buyers. We supply wholesale decoration products and ship orders across India.</p>
             <div className="hero-actions">
-              <Link className="button button-gold" href="/wholesale-enquiry">Enquire for Wholesale Orders <span aria-hidden="true">↗</span></Link>
+              <Link className="button button-gold" href="/contact-us">Enquire for Wholesale Orders <span aria-hidden="true">↗</span></Link>
               <Link className="button button-hero-outline" href="/toran-collection">Explore Our Products</Link>
             </div>
             <div className="hero-trust-row"><span>16 YEARS EXPERIENCE</span><i /> <span>WHOLESALE ONLY</span><i /> <span>ALL-INDIA SUPPLY</span></div>
@@ -97,7 +97,7 @@ export default function HomePage() {
 
       <section className="wholesale-feature-section">
         <div className="container-wide wholesale-feature-layout">
-          <div><p className="eyebrow eyebrow-light">FOR WHOLESALE TRADERS & DISTRIBUTORS</p><h2>Looking for a Reliable Wholesale Manufacturer?</h2><p>Connect directly with Vinita Enterprises for wholesale artificial flower toran and latkan enquiries. We specialise in large bulk orders for wholesale traders, distributors, and established businesses.</p><Link className="button button-gold" href="/wholesale-enquiry">Send Wholesale Enquiry <span aria-hidden="true">↗</span></Link></div>
+          <div><p className="eyebrow eyebrow-light">FOR WHOLESALE TRADERS & DISTRIBUTORS</p><h2>Looking for a Reliable Wholesale Manufacturer?</h2><p>Connect directly with Vinita Enterprises for wholesale artificial flower toran and latkan enquiries. We specialise in large bulk orders for wholesale traders, distributors, and established businesses.</p><Link className="button button-gold" href="/contact-us">Send Wholesale Enquiry <span aria-hidden="true">↗</span></Link></div>
           <div className="wholesale-feature-note"><span className="note-ornament" aria-hidden="true">✳</span><strong>400–500+</strong><span>PIECES / TARGET ORDER QUANTITY</span><small>Wholesale and bulk orders only</small></div>
         </div>
       </section>
@@ -111,7 +111,7 @@ export default function HomePage() {
 
       <section className="supply-strip"><div className="container-wide supply-strip-inner"><span className="supply-icon" aria-hidden="true">✳</span><div><p className="eyebrow">NAGPUR, MAHARASHTRA</p><h2>Wholesale supply across India.</h2><p>Manufactured in Nagpur, Maharashtra, India. Wholesale orders shipped to buyers across the country.</p></div><Link className="button button-outline" href="/contact-us">Contact Our Business <span aria-hidden="true">↗</span></Link></div></section>
 
-      <section className="final-cta-section"><div className="container-wide final-cta-inner"><p className="eyebrow eyebrow-light">START A WHOLESALE CONVERSATION</p><h2>Planning Your Next Bulk Purchase?</h2><p>Share your product and quantity requirements with Vinita Enterprises.</p><div className="final-cta-actions"><CallLink /><WhatsAppLink /><Link className="button button-gold" href="/wholesale-enquiry">Submit Wholesale Enquiry <span aria-hidden="true">↗</span></Link></div></div></section>
+      <section className="final-cta-section"><div className="container-wide final-cta-inner"><p className="eyebrow eyebrow-light">START A WHOLESALE CONVERSATION</p><h2>Planning Your Next Bulk Purchase?</h2><p>Share your product and quantity requirements with Vinita Enterprises.</p><div className="final-cta-actions"><CallLink /><WhatsAppLink /><Link className="button button-gold" href="/contact-us">Contact Our Business <span aria-hidden="true">↗</span></Link></div></div></section>
     </>
   );
 }
