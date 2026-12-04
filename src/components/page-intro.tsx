@@ -11,7 +11,7 @@ export function PageIntro({ eyebrow, title, description, crumbs = [] }: {
         <p className="eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
         <p className="page-intro-description">{description}</p>
-        <div className="page-intro-divider" aria-hidden="true"><span>✦</span><i /><span>✿</span><i /><span>✦</span></div>
+        <div className="page-intro-divider" aria-hidden="true"><span>✦</span><i /><span>❀</span><i /><span>✦</span></div>
       </div>
     </section>
   );
