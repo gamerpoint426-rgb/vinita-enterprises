@@ -14,12 +14,13 @@ const navItems = [
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [logoAvailable, setLogoAvailable] = useState(true);
   return (
     <header className="site-header">
       <div className="header-topline"><span>16 YEARS OF MANUFACTURING EXPERIENCE</span><span>NAGPUR, MAHARASHTRA · WHOLESALE SUPPLY ACROSS INDIA</span></div>
       <div className="header-inner container-wide">
         <Link href="/" className="brand" aria-label="Vinita Enterprises home" onClick={() => setMenuOpen(false)}>
-          <span className="brand-mark" aria-hidden="true">VE</span>
+          <span className={`brand-mark ${logoAvailable ? "brand-mark-logo" : ""}`} aria-hidden="true">{logoAvailable ? <img src="/images/brand/vinita-logo.png" alt="" onError={() => setLogoAvailable(false)} /> : "VE"}</span>
           <span className="brand-copy"><span className="brand-name">Vinita Enterprises</span><span className="brand-subtitle">MANUFACTURERS & WHOLESALERS</span></span>
         </Link>
         <button type="button" className="mobile-menu-toggle" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen((open) => !open)}><span /><span /><span /></button>
