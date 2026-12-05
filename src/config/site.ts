@@ -1,5 +1,5 @@
 export const SITE_NAME = "Vinita Enterprises";
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://vinita-enterprises-rho.vercel.app";
 export const SITE_DESCRIPTION =
   "Vinita Enterprises is a Nagpur, Maharashtra-based manufacturer and wholesale supplier of traditional artificial flower torans and decorative latkans, with 16 years of manufacturing experience.";
 
