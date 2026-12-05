@@ -118,3 +118,20 @@ The website uses only supplied business facts: 16 years of manufacturing experie
 3. Add the final domain in `.env.local` and update hosting settings.
 4. Run `npm install`, `npm run typecheck` and `npm run build` in the deployment environment.
 5. Test every page and both contact links on Android, iPhone, tablet and desktop.
+
+## Owner profile and business logo
+- Owner name is configured as `OWNER_NAME` in `src/config/site.ts` (currently Ajay Salampuriya).
+- Upload your own logo to `public/images/brand/vinita-logo.png`. The header automatically uses it; until the file exists, the VE monogram remains as a fallback.
+
+## Multiple photos for one product
+Each product in `src/data/products.ts` has an `images` array. Add any number of original photo paths to that array, for example:
+
+```ts
+images: [
+  "/images/products/T3F.jpg",
+  "/images/products/T3F-detail-1.jpg",
+  "/images/products/T3F-detail-2.jpg",
+],
+```
+
+The product card and product detail pop-up show selectable image thumbnails. Images retain their natural aspect ratio and are not cropped or stretched.
